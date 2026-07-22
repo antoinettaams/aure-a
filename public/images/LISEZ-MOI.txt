@@ -1,0 +1,38 @@
+VOS PHOTOS DE PRODUIT
+=====================
+
+Déposez vos photos ici, en respectant ces noms de fichiers (format .jpg,
+carré de préférence, ~1000x1000 px). Tant qu'une photo est absente, un
+visuel de remplacement stylisé s'affiche automatiquement à sa place.
+
+GALERIE PRINCIPALE — finition OR
+  or-1.jpg      (l'ensemble complet, vue principale)
+  or-2.jpg      (gros plan du jonc)
+  or-3.jpg      (gros plan des chaînes)
+  or-4.jpg      (porté au poignet)
+
+GALERIE PRINCIPALE — finition ARGENT
+  argent-1.jpg  (l'ensemble complet)
+  argent-2.jpg  (gros plan du jonc)
+  argent-3.jpg  (gros plan des chaînes)
+  argent-4.jpg  (porté au poignet)
+
+  >> Astuce : la 1re photo dorée que vous m'avez envoyée = or-1.jpg
+              la 2e photo argentée                       = argent-1.jpg
+
+SECTION « ATOUTS » (4 photos)
+  atout-1.jpg   (le trio)
+  atout-2.jpg   (anti-ternissement)
+  atout-3.jpg   (waterproof / eau)
+  atout-4.jpg   (peau / poignet)
+
+SECTION MATÉRIAU
+  materiau.jpg  (gros plan de la dorure / finition polie)
+
+COLLAGE CARACTÉRISTIQUES
+  detail-1.jpg  (grande image — porté au poignet)
+  detail-2.jpg  (petite — en argent)
+  detail-3.jpg  (petite — les chaînes)
+
+VIDÉO (optionnel)
+  ../videos/bracelets.mp4   + image d'aperçu : video-poster.jpg

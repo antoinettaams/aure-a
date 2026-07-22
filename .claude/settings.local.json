@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls \"C:\\\\Users\\\\Aristote\\\\Downloads\\\\Projets claude\" 2>/dev/null; echo \"---CWD---\"; ls \"C:\\\\Users\\\\Aristote\\\\Downloads\\\\Projets claude\\\\Site e-commerce Ensemble de Bracelets\")",
+      "Read(//c/Users/Aristote/**)",
+      "Read(//c/Users/Aristote/Downloads/**)",
+      "Bash(mkdir -p app components lib public/images public/videos)",
+      "Bash(ls .claude)",
+      "Bash(cat SETUP-EMAIL.txt)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8124/ --max-time 60)"
+    ]
+  }
+}

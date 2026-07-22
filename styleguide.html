@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AURÉA — Styleguide (Phase 1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Zilla+Slab:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --color-bg: #ECEEE6;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #E0E4D8;
+  --color-ink: #14181A;
+  --color-ink-2: #0E1112;
+  --color-text: #1C201D;
+  --color-text-muted: #565C52;
+  --color-heading: #14181A;
+  --color-accent: #2E5C50;
+  --color-accent-ink: #F3F5EE;
+  --color-brass: #96773A;
+  --color-pewter: #82878B;
+  --color-border: #CDD2C2;
+  --color-success: #3E7A4A;
+  --color-danger: #B3261E;
+  --text-on-dark: #E4E7DE;
+  --text-on-dark-muted: rgba(228,231,222,.66);
+
+  --font-heading: 'Zilla Slab', Georgia, serif;
+  --font-body: 'Archivo', "Segoe UI", system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --step--1: clamp(0.8125rem, 0.79rem + 0.12vw, 0.875rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --step-1: clamp(1.2rem, 1.12rem + 0.4vw, 1.375rem);
+  --step-2: clamp(1.5rem, 1.3rem + 1vw, 1.875rem);
+  --step-3: clamp(1.9rem, 1.55rem + 1.75vw, 2.6rem);
+  --step-4: clamp(2.5rem, 1.9rem + 3vw, 3.9rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 3rem;
+  --space-9: 4rem;
+  --space-10: 5rem;
+  --space-11: 6rem;
+  --space-12: 8rem;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(20,24,26,.09);
+  --shadow-md: 0 10px 28px rgba(20,24,26,.10);
+  --shadow-lg: 0 24px 60px rgba(20,24,26,.18);
+
+  --ease: cubic-bezier(.4,0,.2,1);
+  --dur-fast: 150ms;
+  --dur: 260ms;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+
+.wrap { width: min(1080px, 92vw); margin: 0 auto; }
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--color-heading);
+  line-height: 1.15;
+  margin: 0 0 .5em;
+  text-wrap: balance;
+}
+h1 { font-size: var(--step-4); font-weight: 700; }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-2); }
+p { margin: 0 0 1em; max-width: 62ch; }
+a { color: var(--color-accent); }
+code, .mono { font-family: var(--font-mono); }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .55rem;
+  font-family: var(--font-mono); font-size: var(--step--1);
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--color-accent); font-weight: 500;
+  margin: 0 0 var(--space-4);
+}
+.eyebrow .seal-mini { width: 18px; height: 18px; flex: none; }
+
+.rule3 { display: flex; flex-direction: column; gap: 4px; width: 96px; margin: var(--space-4) 0 var(--space-6); }
+.rule3 span { display: block; height: 3px; background: var(--color-ink); border-radius: 2px; }
+.rule3 span:nth-child(1) { width: 100%; opacity: 1; }
+.rule3 span:nth-child(2) { width: 66%; opacity: .55; }
+.rule3 span:nth-child(3) { width: 38%; opacity: .3; }
+
+/* ---------- Nav banner ---------- */
+.sg-topbar { background: var(--color-ink-2); color: var(--text-on-dark); padding: var(--space-3) 0; text-align: center; font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: .1em; }
+.sg-topbar strong { color: var(--color-accent); }
+
+.sg-header { padding: var(--space-9) 0 var(--space-6); border-bottom: 1px solid var(--color-border); }
+.sg-header .kicker { font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: .22em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: var(--space-3); }
+.sg-header h1 { margin-bottom: var(--space-4); }
+.sg-header .lede { font-size: var(--step-1); color: var(--color-text-muted); max-width: 58ch; }
+
+section.sg-block { padding: var(--space-10) 0; border-bottom: 1px solid var(--color-border); }
+section.sg-block.alt { background: var(--color-surface-2); }
+.sg-block .num { display: none; }
+
+/* ---------- Seal (poinçon) ---------- */
+.seal {
+  --sz: 84px;
+  width: var(--sz); height: var(--sz);
+  clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+  background: var(--color-ink);
+  color: var(--color-bg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: var(--font-mono); text-align: center; flex: none;
+}
+.seal .l1 { font-size: .68em; letter-spacing: .08em; font-weight: 600; }
+.seal .l2 { font-size: .42em; letter-spacing: .1em; opacity: .75; margin-top: 2px; }
+.seal.on-dark { background: var(--text-on-dark); color: var(--color-ink-2); }
+.seal.ghost { background: transparent; border: 1.5px solid currentColor; color: var(--color-border); opacity: .5; }
+.seal-mini { clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%); background: var(--color-accent); }
+
+/* ---------- Palette ---------- */
+.pal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--space-4); }
+.pal-card { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface); }
+.pal-swatch { height: 96px; }
+.pal-meta { padding: var(--space-3) var(--space-4); }
+.pal-meta .name { font-weight: 600; font-size: var(--step-0); display: block; }
+.pal-meta .hex { font-family: var(--font-mono); font-size: var(--step--1); color: var(--color-text-muted); display: block; margin: 2px 0 6px; }
+.pal-meta .role { font-size: var(--step--1); color: var(--color-text-muted); margin: 0; }
+
+/* ---------- Type specimen ---------- */
+.type-row { display: grid; grid-template-columns: 140px 1fr; gap: var(--space-6); align-items: baseline; padding: var(--space-5) 0; border-top: 1px solid var(--color-border); }
+.type-row:first-of-type { border-top: none; }
+.type-row .tag { font-family: var(--font-mono); font-size: var(--step--1); color: var(--color-text-muted); letter-spacing: .05em; }
+.type-row .sample { font-family: var(--font-heading); color: var(--color-heading); margin: 0; text-wrap: balance; }
+.face-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); }
+.face-name { font-family: var(--font-mono); font-size: var(--step--1); text-transform: uppercase; letter-spacing: .18em; color: var(--color-accent); margin-bottom: var(--space-2); }
+.face-sample { font-size: var(--step-2); margin: 0 0 var(--space-2); }
+.face-sample.heading { font-family: var(--font-heading); }
+.face-sample.body { font-family: var(--font-body); font-size: var(--step-1); font-weight: 400; }
+.face-sample.mono { font-family: var(--font-mono); font-size: var(--step-1); }
+.face-weights { display: flex; flex-wrap: wrap; gap: var(--space-4); font-size: var(--step--1); color: var(--color-text-muted); }
+.faces-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+
+/* ---------- Scale demo (space/radius/shadow) ---------- */
+.scale-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-7); }
+.space-demo .bar { background: var(--color-accent); height: 10px; margin-bottom: var(--space-2); border-radius: 3px; }
+.space-demo .lbl { font-family: var(--font-mono); font-size: var(--step--1); color: var(--color-text-muted); display: flex; justify-content: space-between; margin-bottom: var(--space-3); }
+.radius-demo, .shadow-demo { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+.rd-chip { width: 64px; height: 64px; background: var(--color-surface); border: 1px solid var(--color-border); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: .65rem; color: var(--color-text-muted); }
+.sh-chip { width: 96px; height: 64px; background: var(--color-surface); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: .65rem; color: var(--color-text-muted); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  font-family: var(--font-body); font-weight: 600; font-size: var(--step-0);
+  padding: .85rem 1.7rem; border-radius: var(--radius-md); border: 1.5px solid transparent;
+  cursor: pointer; text-decoration: none; transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.btn-primary { background: var(--color-ink); color: var(--color-bg); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.btn-secondary { background: transparent; color: var(--color-accent); border-color: var(--color-accent); }
+.btn-secondary:hover { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn-ghost { background: transparent; color: var(--color-ink); border-color: transparent; padding-left: .3rem; padding-right: .3rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--color-border); }
+.btn-ghost:hover { text-decoration-color: var(--color-accent); color: var(--color-accent); }
+.btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.btn:active { transform: translateY(0); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.btn-sm { padding: .55rem 1.2rem; font-size: var(--step--1); }
+.btn-lg { padding: 1.05rem 2.1rem; font-size: var(--step-1); }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; margin-bottom: var(--space-5); }
+.btn-state-lbl { font-family: var(--font-mono); font-size: var(--step--1); color: var(--color-text-muted); width: 100%; margin-bottom: var(--space-2); }
+.force-hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.force-active { transform: translateY(0); filter: brightness(.94); }
+.force-focus { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+/* ---------- Form ---------- */
+.form-demo { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); max-width: 460px; }
+.field { display: block; margin-bottom: var(--space-4); }
+.field > span { display: block; font-family: var(--font-mono); font-size: var(--step--1); text-transform: uppercase; letter-spacing: .08em; color: var(--color-text-muted); margin-bottom: .4rem; }
+.field input, .field textarea {
+  width: 100%; font-family: var(--font-body); font-size: var(--step-0); color: var(--color-text);
+  background: var(--color-bg); border: 1.5px solid var(--color-border); border-radius: var(--radius-sm);
+  padding: .7rem .8rem; transition: border-color var(--dur-fast) var(--ease);
+}
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px rgba(46,92,80,.15); }
+.finish-row { display: flex; gap: var(--space-3); }
+.finish-opt { flex: 1; display: flex; align-items: center; gap: .6rem; border: 1.5px solid var(--color-border); border-radius: var(--radius-sm); padding: .65rem .8rem; background: var(--color-surface); cursor: pointer; }
+.finish-opt.active { border-color: var(--color-ink); }
+.finish-dot { width: 18px; height: 18px; border-radius: 50%; flex: none; }
+.finish-dot.brass { background: var(--color-brass); }
+.finish-dot.pewter { background: var(--color-pewter); }
+
+/* ---------- Cards / badges ---------- */
+.card-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+.card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-sm); }
+.card h4 { font-family: var(--font-heading); font-size: var(--step-1); margin: 0 0 .4rem; }
+.card p { font-size: var(--step--1); color: var(--color-text-muted); margin: 0; }
+.card.review .stars { color: var(--color-accent); letter-spacing: .1em; margin-bottom: .5rem; display: block; }
+.card.review .meta { margin-top: var(--space-3); font-size: var(--step--1); font-family: var(--font-mono); color: var(--color-text-muted); }
+.badge-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.badge { display: inline-flex; align-items: center; gap: .4rem; background: var(--color-surface-2); border-radius: var(--radius-pill); padding: .4rem .9rem; font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: .04em; color: var(--color-text); }
+.badge.verified { background: #E4EFE6; color: var(--color-success); }
+
+/* ---------- Photo placeholder ---------- */
+.photo-slot {
+  position: relative; aspect-ratio: 4/5; background: var(--color-surface-2);
+  border: 1px dashed var(--color-border); border-radius: var(--radius-lg);
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.photo-slot .seal { position: absolute; top: 14px; right: 14px; --sz: 56px; opacity: .92; }
+.photo-slot .cap { font-family: var(--font-mono); font-size: var(--step--1); color: var(--color-text-muted); text-align: center; padding: 0 var(--space-4); }
+
+/* ---------- Mock nav + hero ---------- */
+.mock-nav { background: var(--color-ink-2); color: var(--text-on-dark); border-radius: var(--radius-md); padding: var(--space-3) var(--space-5); display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-7); }
+.mock-nav .brand { font-family: var(--font-heading); font-weight: 600; letter-spacing: .12em; display: flex; align-items: center; gap: .6rem; }
+.mock-nav nav { display: flex; gap: var(--space-5); font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: .06em; text-transform: uppercase; }
+.mock-nav nav a { color: var(--text-on-dark-muted); text-decoration: none; }
+
+.hero-demo { display: grid; grid-template-columns: 1fr 1.1fr; gap: var(--space-8); align-items: center; }
+.hero-demo .price-row { display: flex; align-items: baseline; gap: var(--space-3); margin: var(--space-4) 0; font-family: var(--font-mono); }
+.hero-demo .now { font-size: var(--step-3); font-weight: 600; color: var(--color-ink); }
+.hero-demo .old { text-decoration: line-through; color: var(--color-text-muted); }
+.hero-demo .pct { background: var(--color-accent); color: var(--color-accent-ink); padding: .2rem .55rem; border-radius: var(--radius-sm); font-size: var(--step--1); }
+.hero-demo ul { list-style: none; padding: 0; margin: 0 0 var(--space-5); }
+.hero-demo li { position: relative; padding-left: 1.5rem; margin-bottom: .5rem; font-size: var(--step--1); }
+.hero-demo li::before { content: "—"; position: absolute; left: 0; color: var(--color-accent); }
+
+.sg-footer { background: var(--color-ink-2); color: var(--text-on-dark-muted); padding: var(--space-9) 0; position: relative; overflow: hidden; text-align: center; font-family: var(--font-mono); font-size: var(--step--1); }
+.sg-footer .seal.ghost { position: absolute; right: -40px; bottom: -60px; --sz: 220px; }
+
+@media (max-width: 860px) {
+  .hero-demo, .faces-grid, .card-row, .scale-cols { grid-template-columns: 1fr; }
+  .type-row { grid-template-columns: 1fr; gap: var(--space-2); }
+  .mock-nav nav { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="sg-topbar">DOCUMENT DE RÉFÉRENCE — <strong>Phase 1 · direction artistique</strong> — pas le site final</div>
+
+<header class="sg-header">
+  <div class="wrap">
+    <p class="kicker">AURÉA — styleguide</p>
+    <h1>Le poinçon, pas&nbsp;le&nbsp;vernis.</h1>
+    <p class="lede">Direction artistique pour l'ensemble de bracelets AURÉA — acier inoxydable 316L,
+    placage PVD, finitions Or &amp; Argent. Palette minérale, typographie gravée, un seul accent :
+    le vert patine que cet acier ne connaîtra jamais.</p>
+  </div>
+</header>
+
+<section class="sg-block">
+  <div class="wrap">
+    <p class="eyebrow"><svg class="seal-mini" viewBox="0 0 24 24" width="18" height="18"></svg>Identité</p>
+    <div style="display:flex; gap:2.5rem; align-items:center; flex-wrap:wrap;">
+      <div class="seal"><span class="l1">AU</span><span class="l2">316L</span></div>
+      <div>
+        <div style="font-family:var(--font-heading); font-weight:600; font-size:var(--step-4); letter-spacing:.06em;">AUR<span style="color:var(--color-accent)">É</span>A</div>
+        <p style="margin-top:.5rem; max-width:46ch;">Wordmark en Zilla Slab 600, tracking modéré. Le poinçon hexagonal — jamais doré, toujours monochrome — porte la marque partout où le wordmark ne peut pas aller : coin de photo, filigrane, favicon.</p>
+      </div>
+    </div>
+    <div class="rule3"><span></span><span></span><span></span></div>
+    <p style="font-size:var(--step--1); color:var(--color-text-muted); max-width:56ch;">Le triple-trait — motif secondaire — représente littéralement les trois bracelets empilés du produit. Utilisé sous les titres de section, jamais comme simple décor.</p>
+  </div>
+</section>
+
+<section class="sg-block alt">
+  <div class="wrap">
+    <p class="eyebrow"><svg class="seal-mini" viewBox="0 0 24 24" width="18" height="18"></svg>Couleurs</p>
+    <h2>Une palette minérale, un seul accent</h2>
+    <div class="pal-grid">
+      <div class="pal-card"><div class="pal-swatch" style="background:var(--color-bg)"></div><div class="pal-meta"><span class="name">Fond</span><span class="hex">#ECEEE6</span><p class="role">--color-bg — blanc d'acier brossé</p></div></div>
+      <div class="pal-card"><div class="pal-swatch" style="background:var(--color-surface); border-bottom:1px solid var(--color-border)"></div><div class="pal-meta"><span class="name">Surface</span><span class="hex">#FFFFFF</span><p class="role">--color-surface — cartes, champs</p></div></div>
+      <div class="pal-card"><div class="pal-swatch" style="background:var(--color-surface-2)"></div><div class="pal-meta"><span class="name">Surface 2</span><span class="hex">#E0E4D8</span><p class="role">--color-surface-2 — sections alternées</p></div></div>
+      <div class="pal-card"><div class="pal-swatch" style="background:var(--color-ink)"></div><div class="pal-meta"><span class="name">Encre</span><span class="hex">#14181A</span><p class="role">--color-ink — texte fort, boutons</p></div></div>
+      <div class="pal-card"><div class="pal-swatch" style="background:var(--color-accent)"></div><div class="pal-meta"><span class="name">Accent — patine</span><span class="hex">#2E5C50</span><p class="role">--color-accent — le seul accent du site</p></div></div>
+      <div class="pal-card"><div class="pal-swatch" style="background:var(--color-brass)"></div><div class="pal-meta"><span class="name">Brass (Or)</span><span class="hex">#96773A</span><p class="role">--color-brass — sélecteur finition Or, uniquement</p></div></div>
+      <div class="pal-card"><div class="pal-swatch" style="background:var(--color-pewter)"></div><div class="pal-meta"><span class="name">Pewter (Argent)</span><span class="hex">#82878B</span><p class="role">--color-pewter — sélecteur finition Argent, uniquement</p></div></div>
+      <div class="pal-card"><div class="pal-swatch" style="background:var(--color-ink-2)"></div><div class="pal-meta"><span class="name">Encre profonde</span><span class="hex">#0E1112</span><p class="role">--color-ink-2 — en-tête, pied de page</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sg-block">
+  <div class="wrap">
+    <p class="eyebrow"><svg class="seal-mini" viewBox="0 0 24 24" width="18" height="18"></svg>Typographie</p>
+    <h2>Trois rôles, aucun de trop</h2>
+    <div class="faces-grid">
+      <div class="face-card">
+        <p class="face-name">Titres</p>
+        <p class="face-sample heading">Zilla Slab</p>
+        <p class="face-weights">400 · 500 · 600 · 700 · italique</p>
+      </div>
+      <div class="face-card">
+        <p class="face-name">Texte courant</p>
+        <p class="face-sample body">Archivo</p>
+        <p class="face-weights">400 · 500 · 600 · 700</p>
+      </div>
+      <div class="face-card">
+        <p class="face-name">Utilitaire</p>
+        <p class="face-sample mono">IBM Plex Mono</p>
+        <p class="face-weights">400 · 500 · 600</p>
+      </div>
+    </div>
+
+    <div style="margin-top:var(--space-8)">
+      <div class="type-row"><span class="tag">--step-4 / H1</span><p class="sample" style="font-size:var(--step-4)">L'éclat qui ne bouge pas.</p></div>
+      <div class="type-row"><span class="tag">--step-3 / H2</span><p class="sample" style="font-size:var(--step-3)">De l'acier inoxydable 316L, poinçonné.</p></div>
+      <div class="type-row"><span class="tag">--step-2 / H3</span><p class="sample" style="font-size:var(--step-2)">Trois pièces pensées pour se superposer.</p></div>
+      <div class="type-row"><span class="tag">--step-1</span><p class="sample" style="font-family:var(--font-body); font-weight:400; font-size:var(--step-1)">Un jonc large poli, une maille gourmette et une chaîne fine.</p></div>
+      <div class="type-row"><span class="tag">--step-0 / corps</span><p class="sample" style="font-family:var(--font-body); font-weight:400; font-size:var(--step-0)">Résistant à l'eau et à la transpiration : gardez-les sous la douche, à la salle de sport ou à la plage.</p></div>
+      <div class="type-row"><span class="tag">--step--1 / mono</span><p class="sample" style="font-family:var(--font-mono); font-size:var(--step--1); letter-spacing:.04em">316L · PLACAGE PVD · SANS NICKEL · WATERPROOF</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sg-block alt">
+  <div class="wrap">
+    <p class="eyebrow"><svg class="seal-mini" viewBox="0 0 24 24" width="18" height="18"></svg>Espacement · rayons · ombres</p>
+    <h2>L'échelle</h2>
+    <div class="scale-cols">
+      <div>
+        <p class="face-name" style="margin-bottom:var(--space-4)">Espacement (base 8px)</p>
+        <div class="space-demo">
+          <div class="lbl"><span>--space-2</span><span>8px</span></div><div class="bar" style="width:var(--space-2)"></div>
+          <div class="lbl"><span>--space-4</span><span>16px</span></div><div class="bar" style="width:var(--space-4)"></div>
+          <div class="lbl"><span>--space-6</span><span>32px</span></div><div class="bar" style="width:var(--space-6)"></div>
+          <div class="lbl"><span>--space-9</span><span>64px</span></div><div class="bar" style="width:var(--space-9)"></div>
+          <div class="lbl"><span>--space-12</span><span>128px</span></div><div class="bar" style="width:var(--space-12)"></div>
+        </div>
+      </div>
+      <div>
+        <p class="face-name" style="margin-bottom:var(--space-4)">Rayons — volontairement mixtes</p>
+        <div class="radius-demo">
+          <div class="rd-chip" style="border-radius:var(--radius-sm)">sm · 6</div>
+          <div class="rd-chip" style="border-radius:var(--radius-md)">md · 12</div>
+          <div class="rd-chip" style="border-radius:var(--radius-lg)">lg · 22</div>
+          <div class="rd-chip" style="border-radius:var(--radius-pill)">pill</div>
+        </div>
+      </div>
+      <div>
+        <p class="face-name" style="margin-bottom:var(--space-4)">Ombres — teinte chaude</p>
+        <div class="shadow-demo">
+          <div class="sh-chip" style="box-shadow:var(--shadow-sm)">sm</div>
+          <div class="sh-chip" style="box-shadow:var(--shadow-md)">md</div>
+          <div class="sh-chip" style="box-shadow:var(--shadow-lg)">lg</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sg-block">
+  <div class="wrap">
+    <p class="eyebrow"><svg class="seal-mini" viewBox="0 0 24 24" width="18" height="18"></svg>Boutons</p>
+    <h2>Pas de pilule par défaut</h2>
+
+    <p class="btn-state-lbl">Repos / survol réel (passez la souris) / focus (tabulez)</p>
+    <div class="btn-row">
+      <button class="btn btn-primary">Commander maintenant</button>
+      <button class="btn btn-secondary">Choisir ma finition</button>
+      <button class="btn btn-ghost">En savoir plus</button>
+    </div>
+
+    <p class="btn-state-lbl">Tailles</p>
+    <div class="btn-row">
+      <button class="btn btn-primary btn-sm">Petit</button>
+      <button class="btn btn-primary">Standard</button>
+      <button class="btn btn-primary btn-lg">Grand</button>
+    </div>
+
+    <p class="btn-state-lbl">États figés (démonstration)</p>
+    <div class="btn-row">
+      <button class="btn btn-primary force-hover">Survol</button>
+      <button class="btn btn-primary force-active">Actif</button>
+      <button class="btn btn-primary force-focus">Focus clavier</button>
+      <button class="btn btn-primary" disabled>Désactivé</button>
+    </div>
+  </div>
+</section>
+
+<section class="sg-block alt">
+  <div class="wrap">
+    <p class="eyebrow"><svg class="seal-mini" viewBox="0 0 24 24" width="18" height="18"></svg>Champs &amp; sélecteur</p>
+    <h2>Formulaire de commande</h2>
+    <div class="form-demo">
+      <div class="field">
+        <span>Finition</span>
+        <div class="finish-row">
+          <div class="finish-opt active"><span class="finish-dot brass"></span>Or</div>
+          <div class="finish-opt"><span class="finish-dot pewter"></span>Argent</div>
+        </div>
+      </div>
+      <label class="field"><span>Prénom</span><input type="text" placeholder="Votre prénom" /></label>
+      <label class="field"><span>Téléphone</span><input type="tel" placeholder="Pour la livraison" /></label>
+      <label class="field"><span>Lieu de résidence</span><textarea rows="2" placeholder="Ville, quartier, repère…"></textarea></label>
+      <button class="btn btn-primary" style="width:100%">Valider ma commande</button>
+    </div>
+  </div>
+</section>
+
+<section class="sg-block">
+  <div class="wrap">
+    <p class="eyebrow"><svg class="seal-mini" viewBox="0 0 24 24" width="18" height="18"></svg>Cartes &amp; badges</p>
+    <h2>Réassurance &amp; avis</h2>
+    <div class="badge-row" style="margin-bottom:var(--space-6)">
+      <span class="badge">✓ NE TERNIT PAS</span>
+      <span class="badge">WATERPROOF</span>
+      <span class="badge">SANS NICKEL</span>
+      <span class="badge verified">ACHAT VÉRIFIÉ</span>
+    </div>
+    <div class="card-row">
+      <div class="card review">
+        <span class="stars">★★★★★</span>
+        <h4>Ils ne ternissent vraiment pas</h4>
+        <p>Ça fait 4 mois que je les porte tous les jours, même sous la douche. Aucune trace verte sur le poignet.</p>
+        <div class="meta">GRÂCE A. — COTONOU</div>
+      </div>
+      <div class="card review">
+        <span class="stars">★★★★★</span>
+        <h4>L'effet superposé est magnifique</h4>
+        <p>Le trio se marie parfaitement, on dirait des bijoux de marque à trois fois le prix.</p>
+        <div class="meta">INES K. — ABIDJAN</div>
+      </div>
+      <div class="card review">
+        <span class="stars">★★★★★</span>
+        <h4>Parfait pour ma peau sensible</h4>
+        <p>D'habitude tout me donne des rougeurs. Là, rien du tout, même après des semaines.</p>
+        <div class="meta">LAURA M. — DAKAR</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sg-block alt">
+  <div class="wrap">
+    <p class="eyebrow"><svg class="seal-mini" viewBox="0 0 24 24" width="18" height="18"></svg>Emplacements photo</p>
+    <h2>Tant que les vraies photos ne sont pas là</h2>
+    <div class="card-row">
+      <div class="photo-slot"><div class="seal"><span class="l1">AU</span><span class="l2">316L</span></div><p class="cap">[[PHOTO À VENIR]]<br/>Trio complet — Or</p></div>
+      <div class="photo-slot"><div class="seal"><span class="l1">AU</span><span class="l2">316L</span></div><p class="cap">[[PHOTO À VENIR]]<br/>Détail du jonc</p></div>
+      <div class="photo-slot"><div class="seal"><span class="l1">AU</span><span class="l2">316L</span></div><p class="cap">[[PHOTO À VENIR]]<br/>Au poignet — Argent</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sg-block">
+  <div class="wrap">
+    <p class="eyebrow"><svg class="seal-mini" viewBox="0 0 24 24" width="18" height="18"></svg>En situation</p>
+    <h2>Aperçu du hero</h2>
+    <div class="mock-nav">
+      <span class="brand"><span class="seal on-dark" style="--sz:34px"><span class="l1" style="font-size:.6em">AU</span></span>AURÉA</span>
+      <nav><a href="#">L'ensemble</a><a href="#">Avis</a><a href="#">Garantie</a><a href="#">FAQ</a></nav>
+      <button class="btn btn-primary btn-sm" style="background:var(--text-on-dark); color:var(--color-ink-2)">Commander</button>
+    </div>
+    <div class="hero-demo">
+      <div class="photo-slot" style="aspect-ratio:1/1"><div class="seal"><span class="l1">AU</span><span class="l2">316L</span></div><p class="cap">[[PHOTO À VENIR]]<br/>Ensemble Trio — Or</p></div>
+      <div>
+        <p class="eyebrow" style="margin-bottom:.6rem"><svg class="seal-mini" viewBox="0 0 24 24" width="14" height="14"></svg>ACIER 316L · OR &amp; ARGENT</p>
+        <h2 style="margin-bottom:.3rem">L'Ensemble Trio de Bracelets AURÉA</h2>
+        <p style="color:var(--color-text-muted)">Un jonc poli et deux chaînes fines, en acier inoxydable plaqué PVD. L'éclat d'un bijou de luxe, qui ne ternit jamais.</p>
+        <div class="price-row">
+          <span class="now">12 900 F</span>
+          <span class="old">22 000 F</span>
+          <span class="pct">−41%</span>
+        </div>
+        <ul>
+          <li>Acier inoxydable 316L — ne ternit pas, ne verdit pas la peau</li>
+          <li>Waterproof : douche, mer et piscine sans souci</li>
+          <li>Hypoallergénique, sans nickel</li>
+        </ul>
+        <button class="btn btn-primary btn-lg">Commander maintenant</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="sg-footer">
+  <div class="seal ghost"></div>
+  <div class="wrap">AURÉA — DESIGN SYSTEM V1 — PHASE 1 DE VALIDATION</div>
+</footer>
+</body>
+</html>
