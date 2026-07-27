@@ -111,8 +111,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 export default function Home() {
   return (
     <OrderProvider>
-      {/* BARRE ANNONCE */}
-      <div className="announcebar">
+      {<div className="announcebar">
         <div className="announce-track">
           {Array.from({ length: 2 }).map((_, i) => (
             <span key={i} style={{ display: "contents" }}>
