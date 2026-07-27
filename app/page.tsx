@@ -27,30 +27,30 @@ const SPEC_ITEMS = [
   "Paiement à la livraison",
 ];
 
-const DETAIL_BENEFITS = [
+const DETAIL_BENEFITS = [ 
   {
     tag: "Le trio",
     title: "Trois pièces pensées pour se superposer",
     text: "Un jonc large poli, une maille gourmette et une chaîne fine. Portez les trois ensemble pour un effet stack affirmé, ou séparément selon l'occasion — trois bijoux en un seul ensemble.",
-    img: "/images/atout-1.jpg",
+    img: "/images/atout-1.png",
   },
   {
     tag: "Anti-ternissement",
     title: "L'éclat du premier jour, saison après saison",
     text: "Le placage PVD garde sa couleur sans noircir ni s'écailler. Pas de reflet vert sur la peau, pas de polissage régulier à prévoir : l'acier fait le travail tout seul.",
-    img: "/images/atout-2.jpg",
+    img: "/images/atout-2.png",
   },
   {
     tag: "Waterproof",
     title: "Vivez avec, sans jamais les enlever",
     text: "Résistants à l'eau et à la transpiration : gardez-les sous la douche, à la salle de sport ou à la plage. Ils suivent votre quotidien sans qu'on y pense.",
-    img: "/images/atout-3.jpg",
+    img: "/images/atout-3.png",
   },
   {
     tag: "Peau sensible",
     title: "Hypoallergénique, sans nickel",
     text: "Pensé pour les peaux réactives : aucune rougeur, aucune démangeaison, même porté en continu. La solidité de l'acier chirurgical, la finition d'un bijou soigné.",
-    img: "/images/atout-4.jpg",
+    img: "/images/atout-4.png",
   },
 ];
 
@@ -206,7 +206,6 @@ export default function Home() {
             {DETAIL_BENEFITS.map((f, i) => (
               <Reveal key={f.title} className={`db-row${i % 2 === 1 ? " rev" : ""}`}>
                 <div className="db-media">
-                  <span className="seal" aria-hidden="true"><span className="l1">AU</span><span className="l2">316L</span></span>
                   <ProductImage src={f.img} alt={f.title} tone={i % 2 === 0 ? "gold" : "silver"} caption={f.tag} />
                 </div>
                 <div className="db-text">
@@ -253,8 +252,7 @@ export default function Home() {
                 ))}
               </div>
               <div className="wheel-img">
-                <span className="seal" aria-hidden="true"><span className="l1">AU</span><span className="l2">316L</span></span>
-                <ProductImage src="/images/materiau.jpg" alt="Détail de la finition polie" tone="gold" caption="Finition polie" />
+                <ProductImage src="/images/materiau.png" alt="Détail de la finition polie" tone="gold" caption="Finition polie" />
               </div>
             </div>
           </Reveal>
