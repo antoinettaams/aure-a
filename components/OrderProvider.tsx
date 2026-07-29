@@ -1,9 +1,16 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, useCallback } from "react";
-import { UNIT_PRICE, SHIPPING, PRODUCT_NAME, formatPrice, FORMSPREE_ENDPOINT } from "@/lib/config";
+import { UNIT_PRICE, SHIPPING, PRODUCT_NAME, formatPrice, FORMSPREE_ENDPOINT, META_CURRENCY } from "@/lib/config";
 
 export type Finish = "Or" | "Argent";
+
+// Envoi sécurisé d'un événement Meta Pixel (ne fait rien si le pixel n'est pas chargé).
+function fbTrack(event: string, params?: Record<string, unknown>) {
+  if (typeof window !== "undefined" && typeof window.fbq === "function") {
+    window.fbq("track", event, params);
+  }
+}
 
 type Ctx = {
   open: () => void;
@@ -40,6 +47,13 @@ export default function OrderProvider({ children }: { children: React.ReactNode 
     setSubmitting(false);
     setQty(1);
     setIsOpen(true);
+    // Meta Pixel — « Initiation d'achat » : tous les boutons « Commander » ouvrent la modale.
+    fbTrack("InitiateCheckout", {
+      content_name: PRODUCT_NAME,
+      content_type: "product",
+      currency: META_CURRENCY,
+      value: UNIT_PRICE,
+    });
   }, []);
 
   const close = useCallback(() => setIsOpen(false), []);
@@ -104,6 +118,15 @@ export default function OrderProvider({ children }: { children: React.ReactNode 
         });
         if (!res.ok) throw new Error("Échec de l'envoi");
       }
+      // Meta Pixel — « Achat » : la commande est confirmée (envoi réussi).
+      fbTrack("Purchase", {
+        content_name: PRODUCT_NAME,
+        content_type: "product",
+        currency: META_CURRENCY,
+        value: data.total,
+        contents: [{ id: data.finish, quantity: data.qty }],
+        num_items: data.qty,
+      });
       setSuccess(data);
     } catch {
       setError("L'envoi a échoué. Vérifiez votre connexion et réessayez.");

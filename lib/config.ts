@@ -14,6 +14,11 @@ export const PRODUCT_NAME = "L'Ensemble Trio de Bracelets AURÉA";
 // E-mail destinataire des commandes (pour info / affichage).
 export const ORDER_EMAIL = "antoinettaams@gmail.com";
 
+// Meta (Facebook) Pixel — compte publicitaire « AZ boutique ».
+export const META_PIXEL_ID = "1336370611817745";
+// Devise ISO 4217 envoyée dans les événements pixel (FCFA = XOF).
+export const META_CURRENCY = "XOF";
+
 // Identifiant du formulaire Formspree (https://formspree.io/f/XXXXXXX).
 // Collez le vôtre dans .env.local : NEXT_PUBLIC_FORMSPREE_ID=xxxxxxx
 export const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID || "";
