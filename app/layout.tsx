@@ -39,6 +39,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fr" className={`${heading.variable} ${body.variable} ${mono.variable}`}>
       <head>
+        {/* Vérification de domaine Meta (Business Manager) */}
+        <meta name="facebook-domain-verification" content="2wogg1jcocjpqvsmk804vqk6a846w3" />
         {/* Meta (Facebook) Pixel — AZ boutique */}
         <Script id="meta-pixel" strategy="afterInteractive">
           {`!function(f,b,e,v,n,t,s)
